@@ -1,0 +1,235 @@
+/* The items in the bag, in the panel and on the checkout page */
+.bag-item-list {
+  container-type: inline-size;
+  position: relative;
+}
+
+.bag-item {
+  background-color: var(--color-surface);
+  align-items: flex-start;
+  column-gap: 1.5rem;
+  width: 100%;
+  padding: 1.5rem var(--layout-card-padding);
+  display: flex;
+}
+
+.bag-item + .bag-item {
+  border-top: 1px solid var(--color-rule);
+}
+
+.bag-item-frame {
+  border: 1px solid var(--color-ink);
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  width: 7rem;
+  overflow: hidden;
+}
+
+.bag-item-img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  transition: transform 1.2s var(--ease-slow);
+}
+
+.bag-item-frame:hover .bag-item-img {
+  transform: scale(1.08);
+}
+
+.bag-item-text {
+  flex-direction: column;
+  flex-grow: 1;
+  row-gap: .25rem;
+  min-width: 0;
+  display: flex;
+}
+
+.bag-item-name {
+  text-decoration: none;
+}
+
+.bag-item-actions {
+  align-items: center;
+  column-gap: 1.5rem;
+  margin-top: .75rem;
+  display: flex;
+}
+
+.bag-item-stepper {
+  height: 2.5rem;
+}
+
+.bag-item-enter-active,
+.bag-item-leave-active,
+.bag-item-move {
+  transition: opacity .6s var(--ease-slow), transform .6s var(--ease-slow);
+}
+
+.bag-item-leave-to {
+  opacity: 0;
+  transform: translateX(3rem);
+}
+
+.bag-item-leave-active {
+  position: absolute;
+}
+
+/* Where the list is narrow: on phones and in the panel */
+@container (max-width: 32rem) {
+  .bag-item {
+    flex-wrap: wrap;
+    column-gap: 1rem;
+  }
+
+  .bag-item-frame {
+    width: 5rem;
+  }
+
+  .bag-item-text {
+    flex-basis: 0;
+  }
+
+  .bag-item-actions {
+    column-gap: 1rem;
+  }
+
+  .bag-item-stepper .quantity-stepper-btn,
+  .bag-item-stepper .quantity-stepper-value {
+    width: 2.25rem;
+  }
+}
+
+.shipping-bar-track {
+  background-color: var(--color-rule);
+  height: 3px;
+}
+
+.shipping-bar {
+  background-color: var(--color-accent);
+  transform-origin: 0;
+  height: 100%;
+  transition: transform 1s var(--ease-slow);
+}
+
+.shipping-bar-block {
+  flex-direction: column;
+  row-gap: .75rem;
+  padding-top: .5rem;
+  display: flex;
+}
+
+/* The panel that slides in from the right */
+.bag-panel-wrapper {
+  z-index: 25;
+  position: fixed;
+  inset: 0;
+}
+
+.bag-panel-overlay {
+  background-color: var(--color-ink);
+  opacity: .45;
+  position: absolute;
+  inset: 0;
+}
+
+.bag-panel {
+  border-left: 1px solid var(--color-ink);
+  background-color: var(--color-surface);
+  flex-direction: column;
+  width: 30rem;
+  max-width: 100%;
+  display: flex;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+}
+
+.bag-panel:focus {
+  outline: none;
+}
+
+.bag-panel-top {
+  border-bottom: 1px solid var(--color-ink);
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem var(--layout-card-padding);
+  display: flex;
+}
+
+.bag-panel-scroll {
+  overscroll-behavior: contain;
+  flex-grow: 1;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.bag-panel-bottom {
+  border-top: 1px solid var(--color-ink);
+  flex-direction: column;
+  row-gap: 1rem;
+  padding: 1rem var(--layout-card-padding) 1.5rem;
+  display: flex;
+}
+
+.bag-panel-total {
+  justify-content: space-between;
+  align-items: center;
+  display: flex;
+}
+
+.bag-panel-empty {
+  flex-direction: column;
+  align-items: flex-start;
+  row-gap: 1rem;
+  padding: 3rem var(--layout-card-padding);
+  display: flex;
+}
+
+/* The panel slides in, then what is inside it follows */
+.bag-panel-enter-active,
+.bag-panel-leave-active {
+  transition: visibility .8s;
+}
+
+.bag-panel-enter-active .bag-panel {
+  transition: transform .8s var(--ease-slow);
+}
+
+.bag-panel-leave-active .bag-panel {
+  transition: transform .6s var(--ease-slow);
+}
+
+.bag-panel-enter-active .bag-panel-overlay,
+.bag-panel-leave-active .bag-panel-overlay {
+  transition: opacity .6s;
+}
+
+.bag-panel-enter-from .bag-panel,
+.bag-panel-leave-to .bag-panel {
+  transform: translateX(100%);
+}
+
+.bag-panel-enter-from .bag-panel-overlay,
+.bag-panel-leave-to .bag-panel-overlay {
+  opacity: 0;
+}
+
+@keyframes bag-part-in {
+  from {
+    opacity: 0;
+    transform: translateX(3rem);
+  }
+}
+
+.bag-panel-enter-active .bag-item,
+.bag-panel-enter-active .bag-panel-bottom,
+.bag-panel-enter-active .bag-panel-empty > * {
+  animation: bag-part-in .7s var(--ease-slow) .2s backwards;
+}
+
+@media (max-width: 479px) {
+  .bag-panel {
+    border-left-width: 0;
+  }
+}

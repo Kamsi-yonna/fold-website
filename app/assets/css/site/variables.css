@@ -1,0 +1,45 @@
+/* Sizes from the Webflow variables. Colors and fonts are in ../tailwind/main.css */
+
+:root {
+  --space-24: 1.5rem;
+  --space-4: .25rem;
+  --space-8: .5rem;
+  --space-12: .75rem;
+  --space-16: 1rem;
+  --space-32: 2rem;
+  --space-48: 3rem;
+  --space-64: 4rem;
+  --space-80: 5rem;
+  --space-96: 6rem;
+  --type-body: 1rem;
+  --type-small: .875rem;
+  --type-small-heading: 1.75rem;
+  --type-spec: .8125rem;
+  --type-card-heading: 1.25rem;
+  --type-display: 3.5rem;
+  --type-lead: 1.125rem;
+  --type-button: 1.1875rem;
+  --type-section: 2.25rem;
+  --type-label: .75rem;
+  --layout-container-width: 90rem;
+  --layout-page-gutter: var(--space-48);
+  --layout-section-padding: var(--space-96);
+  --layout-card-padding: var(--space-32);
+}
+
+@media (max-width: 991px) {
+  :root {
+    --layout-page-gutter: var(--space-24);
+    --layout-section-padding: var(--space-80);
+  }
+}
+
+@media (max-width: 479px) {
+  :root {
+    --type-small: .8125rem;
+    --type-display: 2.25rem;
+    --type-section: 1.75rem;
+    --layout-section-padding: var(--space-64);
+    --layout-card-padding: var(--space-24);
+  }
+}

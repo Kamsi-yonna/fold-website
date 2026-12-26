@@ -1,0 +1,73 @@
+:root {
+  --speed-slow: .7s;
+  --ease-slow: cubic-bezier(.33, 0, .2, 1);
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+/* Keeps the space of the scroll bar while scrolling is off, so the page does not jump sideways */
+html {
+  scrollbar-gutter: stable;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Waiting to be revealed. The has-motion class is added in nuxt.config.ts before the page is drawn */
+.has-motion [data-reveal] {
+  opacity: 0;
+}
+
+/* Keeps the tails of letters such as g and p from being cut off */
+.reveal-line-mask {
+  margin-bottom: -.15em;
+  padding-bottom: .15em;
+}
+
+/* The sheet of graph paper that slides over between pages */
+.page-curtain {
+  z-index: 30;
+  border-top: 1px solid var(--color-ink);
+  border-bottom: 1px solid var(--color-ink);
+  background-color: var(--color-background);
+  background-image: linear-gradient(90deg, #d4d1c780 1px, #0000 1px), linear-gradient(#d4d1c780 1px, #0000 1px);
+  background-size: 24px 24px;
+  justify-content: center;
+  align-items: center;
+  visibility: hidden;
+  display: flex;
+  position: fixed;
+  inset: 0;
+}
+
+.page-curtain .brand-mark-img {
+  width: 3rem;
+  height: 3rem;
+}
+
+/* The beep: a ring that grows and fades, used by the cursor and the message */
+@keyframes beep {
+  from {
+    opacity: .8;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0s !important;
+    animation: none !important;
+  }
+}

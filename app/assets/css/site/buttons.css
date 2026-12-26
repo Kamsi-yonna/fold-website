@@ -1,0 +1,53 @@
+.btn-primary {
+  border: 1px solid var(--color-accent);
+  background-color: var(--color-accent);
+  font-family: var(--font-heading);
+  color: var(--color-surface);
+  font-size: var(--type-button);
+  justify-content: center;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  font-weight: 700;
+  line-height: 1.5rem;
+  text-decoration: none;
+  transition: background-color var(--speed-slow) var(--ease-slow), border-color var(--speed-slow) var(--ease-slow), color var(--speed-slow) var(--ease-slow);
+  display: inline-flex;
+}
+
+.btn-primary:hover {
+  border-color: var(--color-ink);
+  background-color: var(--color-ink);
+}
+
+.btn-primary:active {
+  border-color: var(--color-accent);
+  background-color: var(--color-background);
+  color: var(--color-ink);
+}
+
+.btn-primary.btn-full-width {
+  width: 100%;
+  display: flex;
+}
+
+.btn-secondary {
+  border: 1px solid var(--color-ink);
+  background-color: var(--color-ink);
+  font-family: var(--font-heading);
+  color: var(--color-background);
+  font-size: var(--type-button);
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  font-weight: 700;
+  line-height: 1.5rem;
+  text-decoration: none;
+  transition: background-color var(--speed-slow) var(--ease-slow), color var(--speed-slow) var(--ease-slow);
+  display: inline-flex;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+}

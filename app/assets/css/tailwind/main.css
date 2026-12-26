@@ -1,0 +1,20 @@
+/* Tailwind is here for new work. The Webflow design lives in ../site */
+
+@import 'tailwindcss';
+
+/* .container is a FOLD class, so Tailwind must not create its own */
+@source not inline('container');
+
+/* FOLD colors and fonts. These also give you classes such as bg-accent and font-heading */
+@theme static {
+  --color-background: #faf9f5;
+  --color-surface: #ffffff;
+  --color-ink: #1a1a18;
+  --color-muted: #6b6b65;
+  --color-rule: #d4d1c7;
+  --color-accent: #e04f26;
+
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
