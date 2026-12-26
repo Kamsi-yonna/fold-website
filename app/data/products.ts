@@ -98,7 +98,8 @@ export const products: Product[] = [
     binding: 'HB graphite core',
     description: 'Six HB pencils in a paper band. The barrels are hexagonal, so they stay on the desk.',
     images: [
-      square('pencil-set', 'Six black hexagonal pencils in a plain paper band')
+      square('pencil-set', 'Six black hexagonal pencils in a plain paper band'),
+      square('pencil-set-detail', 'Sharpened tips of the six hexagonal pencils')
     ]
   },
   {

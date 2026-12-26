@@ -1,0 +1,9 @@
+# How Netlify builds and publishes the site
+[build]
+command = "pnpm generate"
+publish = "dist"
+
+# Lets search engines in, and gives shared links their picture. Change SITE_URL if the address changes
+[context.production.environment]
+APP_ENV = "production"
+SITE_URL = "https://fold-store.netlify.app"

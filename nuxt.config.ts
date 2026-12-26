@@ -58,7 +58,8 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/']
+      // Nothing on Home links straight to the checkout, so it is named here
+      routes: ['/', '/checkout']
     }
   },
 

@@ -84,9 +84,11 @@ The shelf, category counts and product page update by themselves. Give a product
 
 ## Going live
 
-Set these where the site is hosted, then build again:
+The site is on Netlify at <https://fold-store.netlify.app>. Every push to GitHub updates it.
+
+`netlify.toml` holds the settings: the build command, the folder to publish, and these two values.
 
 | Name | Value |
 | --- | --- |
 | `APP_ENV` | `production`. Without it the site is hidden from Google |
-| `SITE_URL` | The live address, so shared links show the picture |
+| `SITE_URL` | The live address, so shared links show the picture. Change it if the address changes |
